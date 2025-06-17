@@ -17,44 +17,41 @@ https://docs.prebid.org/prebid-mobile/pbm-api/android/code-integration-android.h
 Создайте View - обязятельное условие - FrameLayout.   
 
 ```java
-     private void addBanner(String text) {
-        AdUnitConfiguration configuration = new AdUnitConfiguration();
-        SharedPreferences pref =  ActivityMain1.a.getPreferences(0);
-        String configId =  pref.getString("current_request", "30168");
-        org.prebid.mobile.BannerAdUnit adUnit= new org.prebid.mobile.BannerAdUnit(configId, 300, 250);
-        adUnit.setAutoRefreshInterval(120);
-        BannerParameters parameters = new BannerParameters();
-        ArrayList<Signals.Api> arr = new ArrayList<>();
-        arr.add(Signals.Api.MRAID_3);
-        arr.add(Signals.Api.OMID_1);
-        parameters.setApi(arr);
+private void addBanner(String text) {
+   AdUnitConfiguration configuration = new AdUnitConfiguration();
+   SharedPreferences pref =  ActivityMain1.a.getPreferences(0);
+   String configId =  pref.getString("current_request", "30168");
+   org.prebid.mobile.BannerAdUnit adUnit= new org.prebid.mobile.BannerAdUnit(configId, 300, 250);
+   adUnit.setAutoRefreshInterval(120);
+   BannerParameters parameters = new BannerParameters();
+   ArrayList<Signals.Api> arr = new ArrayList<>();
+   arr.add(Signals.Api.MRAID_3);
+   arr.add(Signals.Api.OMID_1);
+   parameters.setApi(arr);
 
-        adUnit.setBannerParameters(parameters);
-        configuration.setIsOriginalAdUnit(true);
+   adUnit.setBannerParameters(parameters);
+   configuration.setIsOriginalAdUnit(true);
 
 
-        ArraySet<String> value = new ArraySet<>();
-        value.add(text  );
-         TargetingParams.updateExtData("page",value);
-        AdManagerAdRequest request= new AdManagerAdRequest.Builder().build();
-        //  supportedAdObject(adUnit);
-        adUnit.fetchDemand(request, resultCode->{
-
-        }, createBidListener());
-        addView(title);
-        FrameLayout fr = new FrameLayout(getContext());
-        defaultAdContainer = new PrebidWebViewBanner(getContext(), null);
-        fr.addView(defaultAdContainer);
-        LinearLayout.LayoutParams lp = new LayoutParams(-2,-2);
-        lp.gravity = Gravity.CENTER_HORIZONTAL;
-        fr.setLayoutParams(lp);
-        if(! (getChildAt(1) instanceof FrameLayout)){
-            addView(fr);
-            defaultAdContainer.loadHTML(js,300,250);
-
-        }
-     
-    }
+   ArraySet<String> value = new ArraySet<>();
+   value.add(text);
+   TargetingParams.updateExtData("page",value);
+   AdManagerAdRequest request= new AdManagerAdRequest.Builder().build();
+   //  supportedAdObject(adUnit);
+   adUnit.fetchDemand(request, resultCode->{
+      }, createBidListener());
+   addView(title);
+   FrameLayout fr = new FrameLayout(getContext());
+   defaultAdContainer = new PrebidWebViewBanner(getContext(), null);
+   fr.addView(defaultAdContainer);
+   LinearLayout.LayoutParams lp = new LayoutParams(-2,-2);
+   lp.gravity = Gravity.CENTER_HORIZONTAL;
+   fr.setLayoutParams(lp);
+   if(! (getChildAt(1) instanceof FrameLayout)){
+      addView(fr);
+      defaultAdContainer.loadHTML(js,300,250);
+   }     
+}
 ```
 
 
@@ -63,15 +60,15 @@ https://docs.prebid.org/prebid-mobile/pbm-api/android/code-integration-android.h
 В Активности или Application необходимо инициироровать PrebidMobile   
 
 ```java
-   PrebidMobile.setPrebidServerAccountId("0689a263-318d-448b-a3d4-b02e8a709d9d");
-   PrebidMobile.initializeSdk(this,"https://hb.xoalt.com/x-simb/")
-      ,status -> {
+PrebidMobile.setPrebidServerAccountId("0689a263-318d-448b-a3d4-b02e8a709d9d");
+PrebidMobile.initializeSdk(this,"https://hb.xoalt.com/x-simb/")
+   ,status -> {
       if (status == InitializationStatus.SUCCEEDED) {
-                    pageschange(100);
-            } else {
-                Log.e(TAG, "SDK initialization error: $status\n${status.description}");
-            }
-        });
+         pageschange(100);
+      } else {
+         Log.e(TAG, "SDK initialization error: $status\n${status.description}");
+      }
+});
 ```
 
 # Вариант обработки баннера 
