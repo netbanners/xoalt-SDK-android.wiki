@@ -76,52 +76,52 @@ PrebidMobile.initializeSdk(this,"https://hb.xoalt.com/x-simb/")
 
 ```java
 
-  BidRequesterListener createBidListener() {
-        return new BidRequesterListener(){
-            @Override
-            public void onFetchCompleted(BidResponse response) {
-                try {
+BidRequesterListener createBidListener() {
+   return new BidRequesterListener(){
+      @Override
+         public void onFetchCompleted(BidResponse response) {
+            try {
 
-                    JSONObject ob = new JSONObject(response.getWinningBidJson()).getJSONArray("seatbid").getJSONObject(0)
-                            .getJSONArray("bid").getJSONObject(0);
-                    String adm = ob.getString("adm");
+               JSONObject ob = new                   JSONObject(response.getWinningBidJson()).getJSONArray("seatbid").getJSONObject(0)
+                  .getJSONArray("bid").getJSONObject(0);
+               String adm = ob.getString("adm");
 
 
-                   // PrebidBidLoader
-                    defaultAdContainer.loadHTML(adm.replace("<head>" ,"<head>"+ ActivityMain.s), 300,250);
-                    AdWebView adView = (WebViewBanner) defaultAdContainer.getWebView();
-                     adView.getAdWebViewClient().setadLoadedListener(new AdWebViewClient.AdLoadedListener() {
-                         @Override
-                         public void loadUrlmain(String url) {
-                             LogUtil.debug(",bjbb", " url: " + url);
-                             if (activity == null) activity = ActivityMain1.a;
-                             Uri uri = Uri.parse(url);
-                          String   EncodedPath =  uri.getEncodedPath();
+               // PrebidBidLoader
+               defaultAdContainer.loadHTML(adm.replace("<head>" ,"<head>"+ ActivityMain.s), 300,250);
+               AdWebView adView = (WebViewBanner) defaultAdContainer.getWebView();
+               adView.getAdWebViewClient().setadLoadedListener(new AdWebViewClient.AdLoadedListener() {
+                  @Override
+                  public void loadUrlmain(String url) {
+                     LogUtil.debug(",bjbb", " url: " + url);
+                     if (activity == null) activity = ActivityMain1.a;
+                     Uri uri = Uri.parse(url);
+                     String   EncodedPath =  uri.getEncodedPath();
 
-                             if(EncodedPath.contains("page")  ){
-if(EncodedPath.contains("page1"))activity.pageschange(0);
-else if(EncodedPath.contains("page2"))activity.pageschange(1);
-else if(EncodedPath.contains("page3"))activity.pageschange(2);
-                             }
-                             else{
-                                 Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse( url));
-                                 activity.startActivity(browserIntent);
-                             }
+                     if(EncodedPath.contains("page")  ){
+                        if(EncodedPath.contains("page1"))activity.pageschange(0);
+                        else if(EncodedPath.contains("page2"))activity.pageschange(1);
+                        else if(EncodedPath.contains("page3"))activity.pageschange(2);
+                     }
+                     else {
+                        Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse( url));
+                        activity.startActivity(browserIntent);
+                     }
 
-                         }
-                     });
+                  }
+               });
 
-                } catch (JSONException e) {
-                   e.printStackTrace();
-                }
-            }
+         } catch (JSONException e) {
+            e.printStackTrace();
+         }
+      }
 
-            @Override
-            public void onError(AdException exception) {
-                exception.printStackTrace();
-            }
-        };
-    }
+      @Override
+      public void onError(AdException exception) {
+         exception.printStackTrace();
+      }
+   };
+}
 
     String js = "<html><body><div>\n" +
 
